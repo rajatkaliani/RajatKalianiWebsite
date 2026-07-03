@@ -50,30 +50,42 @@ root `.ag` class so styles never leak.
 ```
 src/app/
   layout.tsx              Root layout — loads the two fonts, sets dark color-scheme
-  page.tsx                The portfolio (server component). Hero + sections.
+  page.tsx                The portfolio shell (server component): nav + hero +
+                          <PortfolioSections/> + <TerminalConsole/>.
   agTheme.ts              `agCss` — the entire scoped stylesheet as a string.
   AgFx.tsx                'use client' — scroll-reveal, parallax, magnetic effects;
                           also renders <style>{agCss}</style>.
   HeroTerminal.tsx        'use client' — the terminal-boot hero.
-  ExperienceList.tsx      'use client' — experience rows + the detail MODAL/popup.
-  experiences.ts          Single source of truth for the experience timeline + the
-                          long-form content shown in each modal.
+  PortfolioSections.tsx   'use client' — Experience/Research/Projects/Education
+                          sections; every item opens the shared detail MODAL.
+  TerminalConsole.tsx     'use client' — the floating "Open Terminal →" launcher +
+                          the interactive slash-command console modal.
+  experiences.ts          Source of truth for experience roles (rich shape).
+  content.ts              Source of truth for research, projects, education, and
+                          the terminal's interests/game copy.
   globals.css            Legacy Tailwind/theme file; mostly inert now. Body bg is
                           overridden dark in layout.tsx.
 src/components/
-  LocalTime.tsx           Live Irvine clock in the footer ("real person" signal).
+  LocalTime.tsx           Live Irvine clock (available; not currently mounted).
 ```
 
-The site is a **single page**. Clicking an experience opens an accessible
-**modal/popup** (`ExperienceList`), not a new route — Esc / X / backdrop-click to
+The site is a **single page**. **Every** item (experience, research, project,
+education) opens an accessible **modal/popup** — Esc / X / backdrop-click to
 close, scroll-locked, focus returns to the trigger. There is intentionally **no
-per-experience route**; don't reintroduce one.
+per-item route**; don't reintroduce one. Projects render as a **collage of
+outlined boxes** (`.ag-proj-grid`) because more will be added over time.
+
+**Terminal console:** a fixed "Open Terminal →" launcher (reveals after scrolling
+past the hero) opens an interactive shell. Commands live in `TerminalConsole.tsx`
+(`/help`, `/experiences`, `/research`, `/professional-interests`,
+`/personal-interests`, `/game`, `/clear`) and pull from the same data modules.
+`/game` is a placeholder for a future three.js game — wire it up when built.
 
 ### Key conventions
-- **Server components by default.** Only `AgFx`, `HeroTerminal`, `ExperienceList`,
-  and `LocalTime` are client. Interactivity is DOM-driven: mark elements with
-  `data-reveal`, `data-parallax="0.2"`, or `data-magnetic` and `AgFx` wires them
-  up globally.
+- **Server components by default.** The client islands are `AgFx`, `HeroTerminal`,
+  `PortfolioSections`, and `TerminalConsole`. Interactivity is DOM-driven: mark
+  elements with `data-reveal`, `data-parallax="0.2"`, or `data-magnetic` and
+  `AgFx` wires them up globally.
 - **One stylesheet.** All CSS lives in `agTheme.ts` as the `agCss` string,
   injected once by `AgFx`. Add styles there, keep the `.ag-` prefix, keep the
   `.ag` scope.
@@ -97,18 +109,19 @@ Everything about a role lives in one object in `experiences.ts`:
 }
 ```
 
-To **add an experience**: prepend an object to the `experiences` array. The
-landing timeline row, the `/experience/<slug>` detail page, its metadata, and
-prev/next nav are all generated automatically. Order in the array = order on the
-page (newest/most-relevant first; the incoming AWS role sits at the top).
+To **add an experience**: prepend an object to the `experiences` array. Its row
+and popup are generated automatically. Order in the array = order on the page
+(newest/most-relevant first; the incoming AWS role sits at the top).
 
-Projects, Research, and Education are still small inline arrays in `page.tsx` —
-promote them to their own data files if they grow.
+**Research, Projects, Education, and interests** live in `content.ts` (`Entry` /
+`Project` shapes: slug, title/name, meta, blurb, tagline, overview[],
+highlights[], stack[], link). Add items there — rows/boxes and popups generate
+automatically. `interests` (professional/personal) and `game` are terminal-only.
 
-> ⚠️ **Accuracy:** the `overview`/`highlights` copy was drafted by extrapolating
-> from short résumé lines. It's plausible but **not yet verified by Rajat**.
-> Treat it as a draft — don't invent new specifics (metrics, tech, dates), and
-> flag anything you're unsure about rather than inventing detail.
+> ⚠️ **Accuracy:** the `overview`/`highlights` copy — and especially the
+> **personal interests** in `content.ts` — were drafted/guessed from short résumé
+> lines and are **not yet verified by Rajat**. Treat as a draft; don't invent new
+> specifics (metrics, tech, dates), and flag uncertainty rather than inventing.
 
 ## Guardrails
 - Keep it a fast, static, single-purpose portfolio.
