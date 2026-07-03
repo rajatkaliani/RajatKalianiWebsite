@@ -376,6 +376,7 @@ export const agCss = `
   -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 0 30px rgba(255,45,149,0.25));
 }
+.ag-modal-sub { font-size: 0.6em; color: var(--mut); -webkit-text-fill-color: var(--mut); letter-spacing: normal; }
 .ag-modal-tag { margin: 0.8rem 0 0; font-size: 1.05rem; color: var(--text); }
 .ag-detail-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin-top: 1.3rem; font-family: var(--ag-display), sans-serif; font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
 .ag-detail-meta b { color: var(--mut); font-weight: 500; }
@@ -390,6 +391,89 @@ export const agCss = `
 }
 .ag-stack { display: flex; flex-wrap: wrap; gap: 0.55rem; }
 .ag-stack .ag-chip { border-color: var(--line-2); }
+
+/* clickable rows are <button> now — reset UA styling */
+.ag-exp { font: inherit; color: inherit; background: transparent; cursor: pointer; text-align: left; width: 100%; }
+
+/* ── Projects: collage of outlined boxes ─────────────── */
+.ag-proj-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 1rem;
+}
+.ag-proj {
+  position: relative; display: flex; flex-direction: column; gap: 0.65rem;
+  padding: 1.4rem 1.3rem 1.4rem; border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--line-2); background: var(--panel); backdrop-filter: blur(10px);
+  font: inherit; color: inherit; text-align: left; cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.22,0.61,0.21,1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.ag-proj:hover { transform: translateY(-5px); border-color: rgba(34,211,255,0.5); box-shadow: 0 26px 60px -34px rgba(34,211,255,0.7); }
+.ag-proj-corner { position: absolute; top: 0; right: 0; width: 46px; height: 46px; background: linear-gradient(225deg, rgba(255,45,149,0.5), transparent 68%); }
+.ag-proj-name { margin: 0; font-family: var(--ag-display), sans-serif; font-weight: 600; font-size: 1.12rem; color: var(--text); }
+.ag-proj-blurb { margin: 0; flex: 1; color: var(--mut); font-size: 0.9rem; line-height: 1.5; }
+.ag-proj-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.ag-proj-stack span {
+  font-family: var(--ag-display), sans-serif; font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--faint); border: 1px solid var(--line); border-radius: 6px; padding: 0.2rem 0.45rem;
+}
+.ag-proj-cue {
+  font-family: var(--ag-display), sans-serif; font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--blue); opacity: 0; transform: translateX(-4px); transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.ag-proj:hover .ag-proj-cue { opacity: 1; transform: none; }
+
+/* ── Terminal launcher (follows scroll) ──────────────── */
+.ag-launcher {
+  position: fixed; right: clamp(1rem, 3vw, 2rem); bottom: clamp(1rem, 3vw, 2rem); z-index: 60;
+  display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.15rem;
+  border-radius: 100px; border: 1px solid var(--line-2);
+  background: linear-gradient(180deg, rgba(23,14,42,0.92), rgba(11,6,20,0.92)); backdrop-filter: blur(10px);
+  color: var(--text); font-family: var(--ag-display), sans-serif; font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+  box-shadow: 0 16px 40px -18px rgba(139,92,255,0.85);
+  opacity: 0; transform: translateY(14px) scale(0.96); pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22,0.61,0.21,1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.ag-launcher.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+.ag-launcher:hover { border-color: rgba(34,211,255,0.6); box-shadow: 0 0 26px -4px rgba(34,211,255,0.6), 0 16px 40px -18px rgba(139,92,255,0.85); }
+.ag-launcher-dot { width: 8px; height: 8px; border-radius: 50%; background: #28c840; box-shadow: 0 0 10px #28c840; animation: ag-pulse 2.4s ease-in-out infinite; }
+
+/* ── Interactive console ─────────────────────────────── */
+.ag-console {
+  position: relative; width: min(680px, 100%); height: min(72vh, 560px);
+  display: flex; flex-direction: column; overflow: hidden; border-radius: 14px;
+  border: 1px solid var(--line-2);
+  background: linear-gradient(180deg, rgba(16,9,32,0.98), rgba(9,4,18,0.98));
+  box-shadow: 0 40px 120px -40px rgba(139,92,255,0.85);
+  animation: ag-modal-in 0.4s cubic-bezier(0.22,0.61,0.21,1) both;
+}
+.ag-console-x { margin-left: auto; background: none; border: none; color: var(--faint); cursor: pointer; font-size: 0.8rem; transition: color 0.25s ease; }
+.ag-console-x:hover { color: #fff; }
+.ag-console-scroll {
+  flex: 1; overflow-y: auto; padding: 1rem 1.1rem 1.2rem; cursor: text;
+  font-family: var(--ag-display), ui-monospace, monospace; font-size: 0.82rem; line-height: 1.7; color: #9fe8c9;
+  scrollbar-width: thin; scrollbar-color: var(--line-2) transparent;
+}
+.ag-console-scroll::-webkit-scrollbar { width: 8px; }
+.ag-console-scroll::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 8px; }
+.ag-console-entry { margin-bottom: 0.55rem; }
+.ag-console-cmd { color: var(--text); }
+.ag-console-prompt { color: var(--blue); }
+.ag-console-out { white-space: pre-wrap; word-break: break-word; }
+.ag-console .t-accent { color: var(--magenta); text-shadow: 0 0 10px rgba(255,45,149,0.4); }
+.ag-console .t-dim { color: var(--faint); }
+.ag-console .t-ok { color: #28c840; }
+.ag-console .t-err { color: #ff5f57; }
+.ag-console-form { display: flex; align-items: center; gap: 0.5rem; }
+.ag-console-input { flex: 1; min-width: 0; background: none; border: none; outline: none; color: var(--text); font: inherit; caret-color: var(--magenta); }
+.ag-console-input::placeholder { color: var(--faint); }
+.ag-cmd-chip {
+  display: inline-block; background: rgba(34,211,255,0.08); border: 1px solid var(--line-2); border-radius: 6px;
+  padding: 0.02rem 0.4rem; margin: 0 0.05rem; color: var(--blue); font: inherit; cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.ag-cmd-chip:hover { background: rgba(34,211,255,0.16); color: #bff0ff; border-color: rgba(34,211,255,0.6); }
 
 @media (prefers-reduced-motion: reduce) {
   .ag *, .ag *::before, .ag *::after { animation: none !important; transition-duration: 0.001ms !important; }
