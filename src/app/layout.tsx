@@ -1,26 +1,30 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Chakra_Petch, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Squared, techy display face for headlines, paired with a clean humane
+// grotesque for body copy — the retro-futuristic type system.
+const display = Chakra_Petch({
+  variable: "--ag-display",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const body = Space_Grotesk({
+  variable: "--ag-body",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Rajat Kaliani — AI Engineer & Builder",
+  title: "Rajat Kaliani — AI / Software Engineer",
   description:
-    "Rajat Kaliani — AI engineer, software engineer, and researcher building intelligent systems. UC Irvine CS.",
+    "Rajat Kaliani — AI & software engineer at UC Irvine building intelligent systems across ML, backend, and cloud. RAG pipelines, search engines, and production systems.",
   metadataBase: new URL("https://rajatkaliani.com"),
   openGraph: {
-    title: "Rajat Kaliani — AI Engineer & Builder",
+    title: "Rajat Kaliani — AI / Software Engineer",
     description:
-      "AI engineer, software engineer, and researcher building intelligent systems.",
+      "Building intelligent systems across ML, backend, and cloud — RAG pipelines, search engines, and production systems.",
     type: "website",
   },
 };
@@ -33,17 +37,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={`${display.variable} ${body.variable}`}
+      style={{ colorScheme: "dark", background: "#05030a" }}
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){var e=document.documentElement;e.classList.add('js');try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)e.classList.add('dark');}catch(_){}})();`,
-          }}
-        />
-      </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased" style={{ background: "#05030a" }}>
+        {children}
+      </body>
     </html>
   );
 }
