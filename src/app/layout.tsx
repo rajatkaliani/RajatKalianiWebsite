@@ -1,19 +1,26 @@
 import type { Metadata } from "next";
-import { Chakra_Petch, Space_Grotesk } from "next/font/google";
+import { Fraunces, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 
-// Squared, techy display face for headlines, paired with a clean humane
-// grotesque for body copy — the retro-futuristic type system.
-const display = Chakra_Petch({
+// Metropolitan editorial type system: a characterful modern serif for display,
+// a clean grotesque for body, and a refined mono for technical labels/terminal.
+const display = Fraunces({
   variable: "--ag-display",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+});
+
+const body = Inter({
+  variable: "--ag-body",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
 
-const body = Space_Grotesk({
-  variable: "--ag-body",
+const mono = IBM_Plex_Mono({
+  variable: "--ag-mono",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
@@ -37,10 +44,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${display.variable} ${body.variable}`}
-      style={{ colorScheme: "dark", background: "#05030a" }}
+      className={`${display.variable} ${body.variable} ${mono.variable}`}
+      style={{ colorScheme: "light", background: "#f3f1ea" }}
     >
-      <body className="antialiased" style={{ background: "#05030a" }}>
+      <body className="antialiased" style={{ background: "#f3f1ea" }}>
         {children}
       </body>
     </html>

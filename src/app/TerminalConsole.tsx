@@ -37,6 +37,13 @@ export function TerminalConsole() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // the hero terminal (or anything) can request the console to open
+  useEffect(() => {
+    const openIt = () => setOpen(true);
+    window.addEventListener("ag:open-terminal", openIt);
+    return () => window.removeEventListener("ag:open-terminal", openIt);
+  }, []);
+
   // open/close side-effects
   useEffect(() => {
     if (!open) return;

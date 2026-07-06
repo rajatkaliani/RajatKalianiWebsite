@@ -14,32 +14,33 @@ seconds and let anyone go one level deeper on any role.
 It is **not** a product, SaaS, blog, or marketing site. Keep scope tight. Do not
 add features (contact forms, CMS, analytics dashboards, blog) unless asked.
 
-## Design direction — Retro-Futuristic
+## Design direction — Metropolitan (light editorial)
 
-The site uses a **refined retro-futuristic** aesthetic: an 80s-optimist vision of
-the future, executed with restraint so it reads premium rather than costume.
-
-Emotional target: a warm electric hum of optimism — cinematic, confident, a
-little weightless. Neon glow against deep violet-black, but disciplined. The
-craft bar is Linear/Vercel-level precision; the *mood* is a rain-slicked neon
-boulevard at dusk.
+The site uses a **Metropolitan** aesthetic: urban sophistication and cultural
+depth — architectural, gallery/magazine-like, confident and calm. Craft bar is
+editorial-print precision; the *mood* is a well-designed cultural institution.
 
 Concrete rules:
-- **Dark-only.** No light mode, no theme toggle. Background is near-black violet.
-- **Palette:** deep void `#08040f`/`#05030a` base; accents in magenta `#ff2d95`,
-  electric blue `#22d3ff`, violet `#8b5cff`, warm amber `#ffb347`/orange
-  `#ff8a3d`. Gradients flow amber → magenta → violet. Use color for emphasis and
-  glow, never as flat fills of large areas.
-- **Type:** `Chakra Petch` (squared, techy) for display/headings and labels;
-  `Space Grotesk` for body. Headlines are gradient-clipped with a soft drop glow.
-- **Motion:** smooth, gliding, weightless. Scroll-reveal (rise + fade), hero
-  parallax, magnetic pull on primary buttons, subtle scanline overlay. Nothing
-  abrupt. Everything must respect `prefers-reduced-motion` (already wired).
-- **Restraint over decoration.** When in doubt, remove glow, don't add it.
+- **Light editorial base.** Warm bone paper `#f3f1ea`, cards `#fbfaf5`, cool
+  charcoal ink `#1c1f26`. No dark mode. `layout.tsx` sets `color-scheme: light`.
+- **One accent: steel blue** `#345b7c` (`--accent`, darker `--accent-ink`). Used
+  for links, small labels, the "incoming" tab, prompts, and CTAs — sparingly.
+  Neutrals + hairlines (`--line`, `--line-2`) carry the layout; color is punctuation.
+- **Type:** `Fraunces` (modern serif) for display — name, section/card/modal
+  titles; `Inter` for body; `IBM Plex Mono` (`--ag-mono`) for all small technical
+  labels (nav, eyebrows, meta, badges, tags, buttons) and the terminal/console.
+  Serif headings + mono labels + sans body is the whole system.
+- **Motion:** restrained and editorial — scroll-reveal (rise + fade), soft hover
+  lifts, thin accent rules that wipe in on cards. No neon, no glow, no parallax.
+  Respect `prefers-reduced-motion` (wired).
+- **Restraint over decoration.** Whitespace and typography do the work.
 
-History: an earlier direction was minimal editorial (monochrome + rare gold), and
-before that a scrapped 3D narrative. Those are **superseded** by the current
-retro-futuristic direction. Don't reintroduce them.
+The terminal intro splash + interactive console are **kept** (user's call) but
+restyled light/refined — a light "code editor" terminal, not neon arcade.
+
+History (all **superseded**, don't reintroduce): retro-futuristic neon (violet +
+magenta/blue/amber, Chakra Petch/Space Grotesk, scanlines/synthwave grid, pinned
+scroll-jack hero) → minimal editorial monochrome+gold → a scrapped 3D narrative.
 
 ## Architecture
 
@@ -50,12 +51,14 @@ root `.ag` class so styles never leak.
 ```
 src/app/
   layout.tsx              Root layout — loads the two fonts, sets dark color-scheme
-  page.tsx                The portfolio shell (server component): nav + hero +
-                          <PortfolioSections/> + <TerminalConsole/>.
+  page.tsx                The portfolio shell (server component): nav + intro +
+                          the name/identity hero (static JSX) + sections + console.
   agTheme.ts              `agCss` — the entire scoped stylesheet as a string.
   AgFx.tsx                'use client' — scroll-reveal, parallax, magnetic effects;
                           also renders <style>{agCss}</style>.
-  HeroTerminal.tsx        'use client' — the terminal-boot hero.
+  IntroTerminal.tsx       'use client' — full-screen intro splash: autoplays the
+                          boot typing, LOCKS scroll until done, then smooth-scrolls
+                          to #top. Never rewinds. Has a "skip intro" control.
   PortfolioSections.tsx   'use client' — Experience/Research/Projects/Education
                           sections; every item opens the shared detail MODAL.
   TerminalConsole.tsx     'use client' — the floating "Open Terminal →" launcher +
@@ -81,17 +84,30 @@ past the hero) opens an interactive shell. Commands live in `TerminalConsole.tsx
 `/personal-interests`, `/game`, `/clear`) and pull from the same data modules.
 `/game` is a placeholder for a future three.js game — wire it up when built.
 
+**Intro flow:** on load, `IntroTerminal` locks `document.body` scroll and plays a
+~5s **city flythrough video** (`public/city.mp4`, muted/autoplay) behind a
+**translucent glass terminal** that autoplays the boot typing over it. The clip
+is capped at `CAP_SECONDS = 5` (via `onTimeUpdate`); on end/cap it unlocks and
+`scrollIntoView`s to the `#top` name hero (never rewinds). A `MAX_FALLBACK_MS`
+timer guarantees it advances even if the video is missing/blocked, so the site
+works before the asset is added. Clicking the terminal opens the console.
+Reduced-motion / no-JS: full text, no lock, no video autoplay reliance.
+
+**City motif:** the `.ag-scan` element is a fixed, very faint SVG skyline
+silhouette pinned to the bottom behind all content (the "in the city" backdrop).
+The video asset is user-supplied (licensed) — drop it at `public/city.mp4`.
+
 ### Key conventions
-- **Server components by default.** The client islands are `AgFx`, `HeroTerminal`,
-  `PortfolioSections`, and `TerminalConsole`. Interactivity is DOM-driven: mark
-  elements with `data-reveal`, `data-parallax="0.2"`, or `data-magnetic` and
-  `AgFx` wires them up globally.
+- **Server components by default.** The client islands are `AgFx`, `IntroTerminal`,
+  `PortfolioSections`, and `TerminalConsole`; the name/identity hero is static JSX
+  in `page.tsx`. Interactivity is DOM-driven: mark elements with `data-reveal`,
+  `data-parallax="0.2"`, or `data-magnetic` and `AgFx` wires them up globally.
 - **One stylesheet.** All CSS lives in `agTheme.ts` as the `agCss` string,
   injected once by `AgFx`. Add styles there, keep the `.ag-` prefix, keep the
   `.ag` scope.
-- **Reveal caveat:** `[data-reveal]` starts at `opacity: 0` and is shown by JS,
-  so use it only for scroll-triggered content. The hero renders its real content
-  server-side (typing is progressive enhancement) so nothing is hidden without JS.
+- **Reveal caveat:** `[data-reveal]` starts at `opacity: 0` and is shown by JS
+  (`.in` added by `AgFx`), so use it only for scroll-triggered content that's
+  below the fold. Anything above the fold must not rely on it.
 
 ## Content model
 
