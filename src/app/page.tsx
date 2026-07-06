@@ -50,9 +50,9 @@ export default function Home() {
                 <h1 className="ag-name">Rajat Kaliani</h1>
                 <p className="ag-role">AI / Software Engineer</p>
                 <p className="ag-bio">
-                  Building intelligent systems at UC Irvine across ML, backend,
-                  and cloud — from RAG pipelines and search engines to production
-                  systems serving thousands daily.
+                  Driven by purposeful engineering, I build fast, reliable, 
+                  and maintainable systems across applied AI, biotechnology, 
+                  cloud infrastructure, and full stack development.
                 </p>
                 <div className="ag-cta-row">
                   <a className="ag-btn ag-btn--solid" href="#experience">

@@ -4,6 +4,26 @@ import { useEffect, useRef, useState } from "react";
 import { experiences } from "./experiences";
 import { research, projects, education } from "./content";
 
+// Company logo files in /public/logos (fall back to the monogram if missing).
+const LOGO: Record<string, string> = {
+  "amazon-web-services": "awslogo.png",
+  goodrx: "goodrxlogo.png",
+  "blockchain-uci": "blockchainucilogo.jpeg",
+  "kbr-nasa": "kbrlogo.jpg",
+  "cadomi-ai": "cadomilogo.jpg",
+  "oc-community-health": "ctclogo.jpeg",
+  "teachrity-ai": "teachritylogo.png",
+};
+const MARK: Record<string, string> = {
+  "amazon-web-services": "",
+  goodrx: "GR",
+  "blockchain-uci": "BC",
+  "kbr-nasa": "KBR",
+  "cadomi-ai": "Ca",
+  "oc-community-health": "CTC",
+  "teachrity-ai": "Te",
+};
+
 // Normalized shape every popup renders from.
 type Detail = {
   eyebrow: string;
@@ -101,102 +121,119 @@ export function PortfolioSections() {
 
   return (
     <>
-      {/* ── Work: Experience (left) + Projects (right) ─────── */}
-      <section className="ag-section">
-        <div className="ag-work">
-          <div className="ag-col" id="experience">
-            <ColHead n="01" title="Experience" />
-            {experiences.map((e) => (
-              <button
-                type="button"
-                key={e.slug}
-                className={`ag-card${e.upcoming ? " is-live" : ""}`}
-                data-reveal
-                onClick={open({ kind: "exp", slug: e.slug })}
-                aria-haspopup="dialog"
-              >
-                <span className="ag-card-corner" aria-hidden />
-                <div className="ag-card-top">
-                  <span className="ag-card-meta">{e.period}</span>
-                  {e.upcoming && <span className="ag-card-badge">incoming</span>}
-                </div>
-                <h3 className="ag-card-title">{e.company}</h3>
-                <p className="ag-card-sub">{e.role}</p>
-                <p className="ag-card-blurb">{e.detail}</p>
-                <span className="ag-card-cue">View details →</span>
-              </button>
-            ))}
-          </div>
-
-          <div className="ag-col" id="projects">
-            <ColHead n="02" title="Projects" />
-            {projects.map((p) => (
-              <button
-                type="button"
-                key={p.slug}
-                className="ag-card"
-                data-reveal
-                onClick={open({ kind: "project", slug: p.slug })}
-                aria-haspopup="dialog"
-              >
-                <span className="ag-card-corner" aria-hidden />
-                <h3 className="ag-card-title">{p.name}</h3>
-                <p className="ag-card-blurb">{p.blurb}</p>
-                <div className="ag-card-tags">
-                  {p.stack.map((s) => (
-                    <span key={s}>{s}</span>
-                  ))}
-                </div>
-                <span className="ag-card-cue">View details →</span>
-              </button>
-            ))}
-          </div>
+      {/* ── Experience ─────────────────────────────────────── */}
+      <section className="ag-section" id="experience">
+        <SectionHead n="01" title="Experience" />
+        <div className="ag-card-grid">
+          {experiences.map((e) => (
+            <button
+              type="button"
+              key={e.slug}
+              className={`ag-card ag-card--logo${e.upcoming ? " is-live" : ""}`}
+              data-reveal
+              onClick={open({ kind: "exp", slug: e.slug })}
+              aria-haspopup="dialog"
+            >
+              <span className="ag-card-corner" aria-hidden />
+              <span className="ag-card-logo" aria-hidden>
+                <span className="ag-card-mono">{MARK[e.slug] ?? e.company[0]}</span>
+                {LOGO[e.slug] && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={`/logos/${LOGO[e.slug]}`}
+                    alt=""
+                    loading="lazy"
+                    onError={(ev) => {
+                      ev.currentTarget.style.display = "none";
+                    }}
+                  />
+                )}
+              </span>
+              <div className="ag-card-top">
+                <span className="ag-card-meta">{e.period}</span>
+                {e.upcoming && <span className="ag-card-badge">incoming</span>}
+              </div>
+              <h3 className="ag-card-title">{e.company}</h3>
+              <p className="ag-card-sub">{e.role}</p>
+              <p className="ag-card-blurb">{e.detail}</p>
+              <span className="ag-card-cue">View details →</span>
+            </button>
+          ))}
         </div>
       </section>
 
-      {/* ── Research (left) + Education (right) ─────────────── */}
+      {/* ── Projects ───────────────────────────────────────── */}
+      <section className="ag-section" id="projects">
+        <SectionHead n="02" title="Projects" />
+        <div className="ag-card-grid">
+          {projects.map((p) => (
+            <button
+              type="button"
+              key={p.slug}
+              className="ag-card"
+              data-reveal
+              onClick={open({ kind: "project", slug: p.slug })}
+              aria-haspopup="dialog"
+            >
+              <span className="ag-card-corner" aria-hidden />
+              <h3 className="ag-card-title">{p.name}</h3>
+              <p className="ag-card-blurb">{p.blurb}</p>
+              <div className="ag-card-tags">
+                {p.stack.map((s) => (
+                  <span key={s}>{s}</span>
+                ))}
+              </div>
+              <span className="ag-card-cue">View details →</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* ── Research ───────────────────────────────────────── */}
       <section className="ag-section" id="research">
-        <div className="ag-work">
-          <div className="ag-col">
-            <ColHead n="03" title="Research" />
-            {research.map((r) => (
-              <button
-                type="button"
-                key={r.slug}
-                className="ag-card"
-                data-reveal
-                onClick={open({ kind: "research", slug: r.slug })}
-                aria-haspopup="dialog"
-              >
-                <span className="ag-card-corner" aria-hidden />
-                <span className="ag-card-meta">{r.meta}</span>
-                <h3 className="ag-card-title">{r.title}</h3>
-                {r.sub && <p className="ag-card-sub">{r.sub}</p>}
-                <p className="ag-card-blurb">{r.blurb}</p>
-                <span className="ag-card-cue">View details →</span>
-              </button>
-            ))}
-          </div>
-          <div className="ag-col" id="education">
-            <ColHead n="04" title="Education" />
-            {education.map((r) => (
-              <button
-                type="button"
-                key={r.slug}
-                className="ag-card"
-                data-reveal
-                onClick={open({ kind: "education", slug: r.slug })}
-                aria-haspopup="dialog"
-              >
-                <span className="ag-card-corner" aria-hidden />
-                <span className="ag-card-meta">{r.meta}</span>
-                <h3 className="ag-card-title">{r.title}</h3>
-                {r.sub && <p className="ag-card-sub">{r.sub}</p>}
-                <p className="ag-card-blurb">{r.blurb}</p>
-                <span className="ag-card-cue">View details →</span>
-              </button>
-            ))}
-          </div>
+        <SectionHead n="03" title="Research" />
+        <div className="ag-card-grid">
+          {research.map((r) => (
+            <button
+              type="button"
+              key={r.slug}
+              className="ag-card"
+              data-reveal
+              onClick={open({ kind: "research", slug: r.slug })}
+              aria-haspopup="dialog"
+            >
+              <span className="ag-card-corner" aria-hidden />
+              <span className="ag-card-meta">{r.meta}</span>
+              <h3 className="ag-card-title">{r.title}</h3>
+              {r.sub && <p className="ag-card-sub">{r.sub}</p>}
+              <p className="ag-card-blurb">{r.blurb}</p>
+              <span className="ag-card-cue">View details →</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* ── Education ──────────────────────────────────────── */}
+      <section className="ag-section" id="education">
+        <SectionHead n="04" title="Education" />
+        <div className="ag-card-grid">
+          {education.map((r) => (
+            <button
+              type="button"
+              key={r.slug}
+              className="ag-card"
+              data-reveal
+              onClick={open({ kind: "education", slug: r.slug })}
+              aria-haspopup="dialog"
+            >
+              <span className="ag-card-corner" aria-hidden />
+              <span className="ag-card-meta">{r.meta}</span>
+              <h3 className="ag-card-title">{r.title}</h3>
+              {r.sub && <p className="ag-card-sub">{r.sub}</p>}
+              <p className="ag-card-blurb">{r.blurb}</p>
+              <span className="ag-card-cue">View details →</span>
+            </button>
+          ))}
         </div>
       </section>
 
@@ -291,11 +328,12 @@ export function PortfolioSections() {
   );
 }
 
-function ColHead({ n, title }: { n: string; title: string }) {
+function SectionHead({ n, title }: { n: string; title: string }) {
   return (
-    <div className="ag-col-head" data-reveal>
+    <div className="ag-sec-head" data-reveal>
       <span className="ag-sec-n">{n}</span>
       <h2 className="ag-sec-title">{title}</h2>
+      <span className="ag-sec-rule" aria-hidden />
     </div>
   );
 }

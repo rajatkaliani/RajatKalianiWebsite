@@ -209,23 +209,23 @@ export const agCss = `
   position: relative; flex: none; width: 168px; height: 224px; border-radius: 4px; overflow: hidden;
   border: 1px solid var(--line-2); box-shadow: 0 30px 50px -34px rgba(28,31,38,0.4);
 }
-.ag-portrait img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.35) contrast(1.02); transition: filter 0.5s ease, transform 0.6s ease; }
-.ag-portrait:hover img { filter: none; transform: scale(1.03); }
+.ag-portrait img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.ag-portrait:hover img { transform: scale(1.03); }
 @media (max-width: 620px) { .ag-portrait { display: none; } }
 
-/* ── Sections / column heads ─────────────────────────── */
-.ag-section { margin-top: clamp(3.4rem, 8vw, 5.5rem); }
+/* ── Section heads ───────────────────────────────────── */
+.ag-section { margin-top: clamp(3rem, 7vw, 4.5rem); }
+.ag-sec-head { display: flex; align-items: baseline; gap: 0.8rem; margin-bottom: 1.4rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--line); }
 .ag-sec-n { font-family: var(--ag-mono), monospace; font-size: 0.72rem; color: var(--accent); }
 .ag-sec-title { font-family: var(--ag-display), Georgia, serif; font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; color: var(--ink); margin: 0; }
+.ag-sec-rule { flex: 1; }
 
 [data-reveal] { opacity: 0; transform: translateY(20px); transition: opacity 0.7s cubic-bezier(0.22,0.61,0.21,1), transform 0.7s cubic-bezier(0.22,0.61,0.21,1); }
 [data-reveal].in { opacity: 1; transform: none; }
 
-/* ── Two-column work grid ────────────────────────────── */
-.ag-work { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 1.4rem; align-items: start; }
-@media (max-width: 720px) { .ag-work { grid-template-columns: 1fr; gap: 2rem; } }
-.ag-col { display: flex; flex-direction: column; gap: 0.9rem; }
-.ag-col-head { display: flex; align-items: baseline; gap: 0.7rem; margin-bottom: 0.5rem; padding-bottom: 0.7rem; border-bottom: 1px solid var(--line); }
+/* ── Card grid: two columns per section ──────────────── */
+.ag-card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; align-items: start; }
+@media (max-width: 640px) { .ag-card-grid { grid-template-columns: 1fr; } }
 
 /* card */
 .ag-card {
@@ -243,6 +243,13 @@ export const agCss = `
 }
 .ag-card:hover .ag-card-corner { transform: scaleX(1); }
 .ag-card.is-live .ag-card-corner { transform: scaleX(1); }
+.ag-card--logo { padding-right: 5.2rem; }
+.ag-card-logo {
+  position: absolute; top: 1rem; right: 1rem; width: 68px; height: 68px;
+  display: grid; place-items: center; overflow: hidden; border-radius: 6px;
+}
+.ag-card-mono { font-family: var(--ag-display), Georgia, serif; font-weight: 600; font-size: 1.1rem; letter-spacing: 0.01em; color: var(--accent); }
+.ag-card-logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .ag-card-top { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
 .ag-card-meta { font-family: var(--ag-mono), monospace; font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); font-variant-numeric: tabular-nums; }
 .ag-card-badge {
@@ -263,6 +270,33 @@ export const agCss = `
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
 .ag-card:hover .ag-card-cue { opacity: 1; transform: none; }
+
+/* ── Skeleton load-in: an opaque shimmer covers each card until it
+   scrolls into view (.in added by AgFx), then fades to reveal content. */
+.ag-card[data-reveal] { opacity: 1; transform: none; }
+.ag-card[data-reveal]::before,
+.ag-card[data-reveal]::after {
+  content: ""; position: absolute; inset: 0; z-index: 5; border-radius: inherit;
+  pointer-events: none; transition: opacity 0.55s ease;
+}
+.ag-card[data-reveal]::before {
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(var(--line) 0 0),
+    linear-gradient(var(--line-2) 0 0),
+    linear-gradient(var(--line) 0 0),
+    linear-gradient(var(--line) 0 0);
+  background-repeat: no-repeat;
+  background-size: 30% 9px, 58% 15px, 86% 9px, 66% 9px;
+  background-position: 1.2rem 1.4rem, 1.2rem 3.3rem, 1.2rem 5.5rem, 1.2rem 7.1rem;
+}
+.ag-card[data-reveal]::after {
+  background: linear-gradient(100deg, transparent 35%, rgba(255,255,255,0.6) 50%, transparent 65%);
+  background-size: 220% 100%; animation: ag-shimmer 1.4s linear infinite;
+}
+.ag-card[data-reveal].in::before,
+.ag-card[data-reveal].in::after { opacity: 0; }
+@keyframes ag-shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
 
 /* ── Contact ─────────────────────────────────────────── */
 .ag-contact { margin-top: clamp(4rem, 10vw, 7rem); text-align: center; padding: clamp(3rem, 8vw, 5rem) 0; border-top: 1px solid var(--line); }

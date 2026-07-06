@@ -12,10 +12,10 @@ import { useEffect, useRef, useState } from "react";
 const LINES: { text: string; tone?: "sys" | "dim" | "ok" }[] = [
   { text: "kaliani@uci ~ % ./whoami", tone: "sys" },
   { text: "initializing profile ............ [ok]", tone: "ok" },
-  { text: "role ......... AI / Software Engineer" },
+  { text: "role ......... Software/Data/AI Engineer" },
   { text: "focus ........ ML · Backend · Cloud Systems" },
   { text: "location ..... Irvine, CA · 33.64°N", tone: "dim" },
-  { text: "status ....... available · 2026 internships [ok]", tone: "ok" },
+  { text: "status ....... available · Fall 2026 - Summer 2027 [ok]", tone: "ok" },
   { text: "> render identity", tone: "sys" },
 ];
 const FULL = LINES.map((l) => l.text);
