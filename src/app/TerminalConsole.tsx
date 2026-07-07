@@ -75,6 +75,22 @@ export function TerminalConsole() {
       setEntries([]);
       return;
     }
+    if (cmd === "/game") {
+      setEntries((prev) => [
+        ...prev,
+        {
+          cmd: raw.trim(),
+          lines: [
+            <span key="g" className="t-accent">
+              starting City Drive... use WASD / arrows to steer
+            </span>,
+          ],
+        },
+      ]);
+      window.dispatchEvent(new Event("ag:open-game"));
+      setTimeout(() => setOpen(false), 350);
+      return;
+    }
     setEntries((prev) => [...prev, { cmd: raw.trim(), lines: output(cmd, run) }]);
   }
 
@@ -303,7 +319,7 @@ function describe(c: string) {
     case "/personal-interests":
       return "— outside the terminal";
     case "/game":
-      return "— a three.js game (wip)";
+      return "— drive through the city, dodge potholes";
     case "/clear":
       return "— clear the screen";
     default:

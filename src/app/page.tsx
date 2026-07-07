@@ -5,6 +5,7 @@ import { LocalTime } from "@/components/LocalTime";
 import { IntroTerminal } from "./IntroTerminal";
 import { PortfolioSections } from "./PortfolioSections";
 import { TerminalConsole } from "./TerminalConsole";
+import { CarGame } from "./CarGame";
 
 const links = [
   { label: "GitHub", href: "https://github.com/rajatkaliani" },
@@ -135,6 +136,7 @@ export default function Home() {
       </main>
 
       <TerminalConsole />
+      <CarGame />
       <AgFx />
     </div>
   );

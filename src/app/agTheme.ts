@@ -406,6 +406,39 @@ export const agCss = `
 }
 .ag-cmd-chip:hover { background: rgba(52,91,124,0.16); border-color: var(--accent); }
 
+/* ── City Drive game overlay ─────────────────────────── */
+.ag-game-overlay { position: fixed; inset: 0; z-index: 120; background: #0b0d10; overflow: hidden; }
+.ag-game-canvas { position: absolute; inset: 0; }
+.ag-game-canvas canvas { display: block; }
+.ag-game-hud {
+  position: absolute; top: 1.1rem; left: 1.2rem; z-index: 2;
+  font-family: var(--ag-mono), monospace; color: #fff;
+}
+.ag-game-score { font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.9; }
+.ag-game-score b { font-size: 1.5rem; font-family: var(--ag-display), Georgia, serif; letter-spacing: 0; }
+.ag-game-close {
+  position: absolute; top: 1rem; right: 1.1rem; z-index: 3;
+  width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: rgba(0,0,0,0.3);
+  color: #fff; font-size: 0.9rem; cursor: pointer; transition: border-color 0.25s ease, transform 0.25s ease;
+}
+.ag-game-close:hover { border-color: #fff; transform: rotate(90deg); }
+.ag-game-panel {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 3;
+  display: flex; flex-direction: column; align-items: center; gap: 0.7rem; text-align: center;
+  padding: 2rem 2.4rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(12,14,18,0.72); backdrop-filter: blur(8px); color: #fff; max-width: 90vw;
+}
+.ag-game-panel h3 { margin: 0; font-family: var(--ag-display), Georgia, serif; font-weight: 600; font-size: 1.8rem; }
+.ag-game-panel p { margin: 0; color: rgba(255,255,255,0.75); font-size: 0.98rem; }
+.ag-game-panel p b { color: #fff; }
+.ag-game-panel .ag-btn { margin-top: 0.4rem; }
+.ag-game-keys, .ag-game-hint {
+  font-family: var(--ag-mono), monospace; font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: rgba(255,255,255,0.55);
+}
+.ag-game-hint { position: absolute; bottom: 1.3rem; left: 50%; transform: translateX(-50%); z-index: 2; }
+
 @media (prefers-reduced-motion: reduce) {
   .ag *, .ag *::before, .ag *::after { animation: none !important; transition-duration: 0.001ms !important; }
   [data-reveal] { opacity: 1 !important; transform: none !important; }

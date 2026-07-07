@@ -82,7 +82,10 @@ outlined boxes** (`.ag-proj-grid`) because more will be added over time.
 past the hero) opens an interactive shell. Commands live in `TerminalConsole.tsx`
 (`/help`, `/experiences`, `/research`, `/professional-interests`,
 `/personal-interests`, `/game`, `/clear`) and pull from the same data modules.
-`/game` is a placeholder for a future three.js game — wire it up when built.
+`/game` launches **City Drive** (`CarGame.tsx`): a WASD/arrow driving game
+(three.js) as a fullscreen overlay — fired via an `ag:open-game` window event.
+`three` is imported dynamically inside `CarGame` so it code-splits and never
+touches the initial bundle. It's the one heavyweight dep; keep it lazy-loaded.
 
 **Intro flow:** on load, `IntroTerminal` locks `document.body` scroll and plays a
 ~5s **city flythrough video** (`public/city.mp4`, muted/autoplay) behind a
