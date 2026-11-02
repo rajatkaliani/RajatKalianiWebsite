@@ -1,5 +1,6 @@
 "use client";
 
+import { lockPageScroll } from "./scrollLock";
 import { useEffect, useRef, useState } from "react";
 import type * as THREE from "three";
 
@@ -30,14 +31,13 @@ export function CarGame() {
   // scroll-lock + Escape while the game is open
   useEffect(() => {
     if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const unlockScroll = lockPageScroll();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = prev;
+      unlockScroll();
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);

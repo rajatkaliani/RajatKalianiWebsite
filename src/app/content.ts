@@ -32,19 +32,23 @@ export const research: Entry[] = [
     title: "AI in Science Institute",
     sub: "UC Irvine",
     meta: "2026 — Present",
-    blurb: "Deep learning on circadian omics to model gene-expression rhythms.",
-    tagline: "Predictive Modeling for Circadian Rhythms",
+    blurb:
+      "Fine-tuning models on CircadiOmics to study how sleep, diet, and exercise affect gene expression.",
+    tagline: "Modeling circadian gene-expression rhythms.",
     overview: [
-      "In UC Irvine's Artificial Intelligence in Science Institute I built deep-learning models over high-dimensional circadian omics data, using neural networks to model how gene expression changes across the 24-hour biological clock.",
-      "By being able to infer circadian gene activation using predictive modeling, we'd be able to decide the best time of day to administer drugs, go through procedures, and more, all based on the rhythms of the body and its genes.",
+      "At UC Irvine's AI in Science Institute, I fine-tune models on CircadiOmics with an RL-style approach to study how sleep, diet, and exercise shift gene expression. The work brings together my interests in machine learning and biological systems.",
+      "My interest in health started before I learned to code. My mom is a doctor, and I worked on a bioprinted-heart project in high school. That background is part of why I want to keep working on ML for health and science.",
     ],
     highlights: [
-      "Lead campaign that raised 20,000 in funding for AISI",
-      "Applied deep learning to infer circadian-regulated gene activation",
-      "Fine-tuned models to predict gene rhythms from omics data",
+      "Fine-tuning models using circadian multi-omics data from CircadiOmics",
+      "Exploring an RL-style approach to gene-expression modeling",
+      "Studying the effects of sleep, diet, and exercise on circadian rhythms",
     ],
     stack: ["Python", "PyTorch", "Deep Learning", "Omics"],
-    link: { href: "https://circadiomics.igb.uci.edu/", label: "Circadiomics ↗" },
+    link: {
+      href: "https://circadiomics.igb.uci.edu/",
+      label: "Circadiomics ↗",
+    },
   },
   {
     slug: "pechmann-hci-llm",
@@ -59,7 +63,7 @@ export const research: Entry[] = [
     ],
     highlights: [
       "Built a Python UX-evaluation tool with reusable schemas to assess LLM behaviors across 400+ commercial chatbots",
-      "Applied Pandas metrics and HCI/VSD criteria to improve chatbot error recovery for 50M+ disabled users",
+      "Evaluated chatbot error recovery and accessibility using Pandas metrics and HCI/VSD criteria",
       "Authored a qualitative coding framework + 8 pages of guidelines identifying 20+ LLM failure modes",
     ],
     stack: ["Python", "Pandas", "HCI", "VSD", "Qualitative Coding"],
@@ -71,24 +75,26 @@ export const projects: Project[] = [
     slug: "diabetic-retinopathy",
     name: "Diabetic Retinopathy Detector",
     stack: ["Python", "TensorFlow", "Keras", "NumPy", "Grad-CAM"],
-    blurb: "CNN classifier grading retinal scans at 82% accuracy, with saliency.",
-    tagline: "Reading the retina, and showing its work.",
+    blurb:
+      "Transfer learning for four severity levels, evaluated with 5-fold cross-validation at 82% accuracy. Grad-CAM maps visualize model attention.",
+    tagline: "Image classification with interpretable predictions.",
     overview: [
       "I trained a CNN to grade diabetic retinopathy from retinal fundus images, using transfer learning to sort them into four severity levels at around 82% cross validated accuracy.",
-      "I validated it with 5 fold cross validation and added Grad-CAM saliency maps so a clinician can actually see where the model is looking, instead of trusting a black box.",
+      "The evaluation pipeline uses 5-fold cross-validation and tracks sensitivity, specificity, and F1 across class-imbalanced data. Grad-CAM saliency maps visualize the image regions contributing to each prediction.",
     ],
     highlights: [
       "Transfer-learned CNN grading fundus images into 4 severity levels",
       "82% accuracy under 5-fold cross-validation",
-      "Grad-CAM saliency maps for clinical interpretability",
+      "Grad-CAM saliency maps for model interpretability",
     ],
   },
   {
     slug: "web-search-engine",
     name: "Web Search Engine",
     stack: ["Python", "Flask", "TF-IDF", "PageRank", "NLTK"],
-    blurb: "Full-stack search over 53,792 pages at sub-millisecond latency.",
-    tagline: "An inverted index that answers before you blink.",
+    blurb:
+      "A positional inverted index over 53,792 pages. Four parallel indexers, PageRank ranking, and SimHash deduplication; sub-millisecond query latency.",
+    tagline: "Indexing, ranking, and retrieval over 53,792 web pages.",
     overview: [
       "I built a full search engine over 53,792 pages on top of a custom inverted index, with positional indexing and disk based retrieval that returns ranked results in under a millisecond.",
       "Indexing runs in parallel across four workers over 1.07M terms, and ranking blends PageRank, n-gram boosting, and SimHash based dedup to keep near duplicates out of the results.",
@@ -105,15 +111,15 @@ export const projects: Project[] = [
     name: "PROP.INTEL",
     stack: ["Next.js", "TypeScript", "Python", "scikit-learn", "Recharts"],
     blurb: "Property risk report for any US address in under 10 seconds.",
-    tagline: "Professional-grade property risk analysis, in seconds.",
+    tagline: "Property risk estimates from public hazard data.",
     overview: [
-      "Built at IrvineHacks, PROP.INTEL generates a full property risk report for any US address in under ten seconds, the sort of underwriting that normally costs title insurers real time and money.",
+      "Built at IrvineHacks, PROP.INTEL generates property risk reports from address, county, and hazard data. The application combines a regression model with generated explanations and a portfolio comparison interface.",
       "It scores title risk from county records and hazard risk from a model trained on FEMA National Risk Index data across 3,000+ counties. A ridge regression turns Expected Annual Loss into a 0 to 100 score across eight perils, scales it to the property's value for per peril dollar estimates, then an AI layer explains the result in plain English.",
     ],
     highlights: [
-      "A real actuarial model on FEMA NRI data, ridge regression across 3,000+ counties rather than made up scoring",
+      "Ridge-regression hazard model using FEMA National Risk Index data across 3,000+ counties",
       "Per property annual loss estimates derived from county Expected Annual Loss scaled by assessed value",
-      "An AI layer that explains the scores from real local geography instead of inventing them",
+      "AI-generated explanations grounded in county-level hazard and geographic data",
       "Layered geocoding fallback for reliable address to county resolution",
       "Portfolio tracking for side by side property risk comparison",
     ],
@@ -121,8 +127,15 @@ export const projects: Project[] = [
   {
     slug: "webshield",
     name: "WebShield",
-    stack: ["Python", "FastAPI", "JavaScript", "Chrome Extension", "BeautifulSoup"],
-    blurb: "Chrome extension that flags dark patterns & deceptive UX in real time.",
+    stack: [
+      "Python",
+      "FastAPI",
+      "JavaScript",
+      "Chrome Extension",
+      "BeautifulSoup",
+    ],
+    blurb:
+      "Chrome extension that flags dark patterns & deceptive UX in real time.",
     tagline: "Security scanning for the threats hiding in the interface.",
     overview: [
       "WebShield is a real time web security tool, a Chrome extension backed by a FastAPI service, that statically analyzes live pages by reading their HTML, CSS, JavaScript, and rendered DOM to catch deceptive UX, dark patterns, and shady client side behavior.",

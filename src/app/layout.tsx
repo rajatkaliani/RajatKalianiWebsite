@@ -24,14 +24,14 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Rajat Kaliani — AI / Software Engineer",
+  title: "Rajat Kaliani — Software Engineer",
   description:
-    "Rajat Kaliani — AI & software engineer at UC Irvine building intelligent systems across ML, backend, and cloud. RAG pipelines, search engines, and production systems.",
+    "Rajat Kaliani is a UC Irvine computer science student and SDE intern at AWS EBS. Experience in C++ infrastructure automation, consumer web, and applied ML.",
   metadataBase: new URL("https://rajatkaliani.com"),
   openGraph: {
-    title: "Rajat Kaliani — AI / Software Engineer",
+    title: "Rajat Kaliani — Software Engineer",
     description:
-      "Building intelligent systems across ML, backend, and cloud — RAG pipelines, search engines, and production systems.",
+      "SDE intern at AWS EBS. Previously GoodRx, KBR / NASA, and Cadomi.ai. Systems, infrastructure, and applied machine learning.",
     type: "website",
   },
 };

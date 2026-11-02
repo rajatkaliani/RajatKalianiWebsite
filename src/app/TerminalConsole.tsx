@@ -1,5 +1,6 @@
 "use client";
 
+import { lockPageScroll } from "./scrollLock";
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { experiences } from "./experiences";
@@ -48,15 +49,14 @@ export function TerminalConsole() {
   useEffect(() => {
     if (!open) return;
     const trigger = triggerRef.current;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const unlockScroll = lockPageScroll();
     const t = setTimeout(() => inputRef.current?.focus(), 60);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = prev;
+      unlockScroll();
       window.removeEventListener("keydown", onKey);
       clearTimeout(t);
       trigger?.focus();
@@ -91,7 +91,10 @@ export function TerminalConsole() {
       setTimeout(() => setOpen(false), 350);
       return;
     }
-    setEntries((prev) => [...prev, { cmd: raw.trim(), lines: output(cmd, run) }]);
+    setEntries((prev) => [
+      ...prev,
+      { cmd: raw.trim(), lines: output(cmd, run) },
+    ]);
   }
 
   const submit = (e: React.FormEvent) => {
@@ -125,7 +128,9 @@ export function TerminalConsole() {
       }
     } else if (e.key === "Tab") {
       e.preventDefault();
-      const match = COMMANDS.find((c) => c.startsWith(value.trim().toLowerCase()));
+      const match = COMMANDS.find((c) =>
+        c.startsWith(value.trim().toLowerCase()),
+      );
       if (match) setValue(match);
     }
   };
@@ -136,6 +141,8 @@ export function TerminalConsole() {
         type="button"
         ref={triggerRef}
         className={`ag-launcher${shown ? " is-shown" : ""}`}
+        tabIndex={shown ? 0 : -1}
+        aria-hidden={!shown}
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
       >
@@ -232,9 +239,8 @@ function welcome(run: (c: string) => void): Entry {
         rajat.sh — interactive résumé
       </span>,
       <span key="w2">
-        Type a command or click one. Try{" "}
-        <Cmd name="/help" run={run} /> · <Cmd name="/experiences" run={run} /> ·{" "}
-        <Cmd name="/game" run={run} />
+        Type a command or click one. Try <Cmd name="/help" run={run} /> ·{" "}
+        <Cmd name="/experiences" run={run} /> · <Cmd name="/game" run={run} />
       </span>,
       <span key="w3" className="t-dim">
         ↑/↓ history · Tab to autocomplete · Esc to close
@@ -266,11 +272,11 @@ function output(cmd: string, run: (c: string) => void): ReactNode[] {
           <span key={e.slug}>
             <span className="t-dim">{e.period.padEnd(16)}</span> {e.company}
             <span className="t-dim"> — {e.role}</span>
-            {e.upcoming && <span className="t-ok"> [incoming]</span>}
+            {e.current && <span className="t-ok"> [current]</span>}
           </span>
         )),
         <span key="hint" className="t-dim">
-          click any experience on the page for the full write-up.
+          open Role details on the page for the full write-up.
         </span>,
       ];
     case "/research":

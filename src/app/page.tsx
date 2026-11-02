@@ -17,53 +17,67 @@ export default function Home() {
   return (
     <div className="ag">
       <div className="ag-sky" aria-hidden />
-      <div className="ag-scan" aria-hidden />
+      <a className="ag-skip-link" href="#main">
+        Skip to content
+      </a>
 
       <header className="ag-nav">
         <Link className="ag-logo" href="/">
           <span className="ag-logo-mark" aria-hidden />
           Rajat Kaliani
         </Link>
-        <nav className="ag-links">
+        <nav className="ag-links" aria-label="Main navigation">
           <a href="#experience">Experience</a>
           <a href="#projects">Projects</a>
           <a href="#research">Research</a>
           <a href="#contact">Contact</a>
         </nav>
-        <a className="ag-btn ag-btn--ghost" href="mailto:rkaliani@uci.edu">
-          Get in touch
+        <a
+          className="ag-btn ag-btn--ghost"
+          href="/RajatKalianiResume.pdf"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Résumé ↗
         </a>
       </header>
 
-      {/* ── Intro splash: autoplay boot, scroll-locked, then glides to #top ── */}
-      <IntroTerminal />
-
-      <main className="ag-wrap">
+      <main className="ag-wrap" id="main">
         {/* ── Hero: name / identity ── */}
         <section className="ag-hero" id="top">
-          <div className="ag-reveal-block" data-reveal>
+          <div className="ag-reveal-block">
             <span className="ag-status">
               <span className="ag-status-dot" aria-hidden />
-              Available · 2026 internships
+              Currently at Amazon Web Services
             </span>
             <div className="ag-hero-row">
               <div>
                 <h1 className="ag-name">Rajat Kaliani</h1>
-                <p className="ag-role">AI / Software Engineer</p>
+                <p className="ag-role">
+                  Software engineering · Systems & applied ML
+                </p>
                 <p className="ag-bio">
-                  Driven by purposeful engineering, I build fast, reliable, 
-                  and maintainable systems across applied AI, biotechnology, 
-                  cloud infrastructure, and full stack development.
+                  I’m a CS student at UC Irvine and an SDE intern at AWS EBS. My
+                  work spans storage infrastructure, agent tooling, and applied
+                  ML, with a focus on testing and reliability.
+                </p>
+                <p className="ag-hero-context">
+                  UC Irvine · B.S. Computer Science · June 2028
                 </p>
                 <div className="ag-cta-row">
-                  <a className="ag-btn ag-btn--solid" href="#experience">
-                    View work ↓
+                  <a
+                    className="ag-btn ag-btn--solid"
+                    href="/RajatKalianiResume.pdf"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    View résumé ↗
                   </a>
-                  <a className="ag-btn ag-btn--ghost" href="#contact">
-                    Get in touch
+                  <a className="ag-btn ag-btn--ghost" href="#experience">
+                    Explore experience ↓
                   </a>
                 </div>
-                <nav className="ag-social">
+                <nav className="ag-social" aria-label="Social profiles">
                   {links.map((l) => (
                     <a
                       key={l.label}
@@ -89,47 +103,49 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Experience · Projects · Research · Education — clickable popups */}
+        {/* Core outcomes are visible; details offer a deeper technical read. */}
         <PortfolioSections />
+
+        <IntroTerminal />
 
         {/* ── Contact ── */}
         <section className="ag-contact" id="contact">
-          <div data-reveal>
+          <div>
             <p className="ag-contact-eyebrow">Get in touch</p>
-            <h2 className="ag-contact-title">
-              Let&apos;s build something <em>worth remembering.</em>
-            </h2>
+            <h2 className="ag-contact-title">Contact</h2>
             <p className="ag-contact-sub">
-              Open to 2026 internships and interesting problems in AI, backend,
-              and systems. The fastest way to reach me is email.
+              I’m looking for Summer 2027 software engineering internships,
+              especially in systems, infrastructure, and applied ML.
             </p>
-            <div className="ag-contact-cta">
-              <a className="ag-btn ag-btn--solid" href="mailto:rkaliani@uci.edu">
-                rkaliani@uci.edu
-              </a>
-              <a
-                className="ag-btn ag-btn--ghost"
-                href="https://linkedin.com/in/rajat-kaliani"
-                target="_blank"
-                rel="noreferrer"
-              >
-                LinkedIn ↗
-              </a>
-            </div>
-            <nav className="ag-contact-social">
-              {links.map((l) => (
-                <a key={l.label} href={l.href} target="_blank" rel="noreferrer">
-                  {l.label}
+            <ul className="ag-contact-list">
+              <li>
+                <span className="ag-contact-key">Email</span>
+                <a href="mailto:kaliani.rajat@gmail.com">
+                  kaliani.rajat@gmail.com
                 </a>
-              ))}
-            </nav>
+              </li>
+              <li>
+                <span className="ag-contact-key">Email</span>
+                <a href="mailto:rkaliani@uci.edu">rkaliani@uci.edu</a>
+              </li>
+              <li>
+                <span className="ag-contact-key">LinkedIn</span>
+                <a
+                  href="https://linkedin.com/in/rajat-kaliani"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  /in/rajat-kaliani ↗
+                </a>
+              </li>
+            </ul>
           </div>
         </section>
 
         <footer className="ag-footer">
           <div className="ag-footer-row">
             <span className="lead">Rajat Kaliani</span>
-            <span>Irvine, CA · 33.64°N</span>
+            <span>Irvine, CA</span>
             <LocalTime />
           </div>
         </footer>
