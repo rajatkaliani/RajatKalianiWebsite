@@ -103,8 +103,10 @@ export default function Home() {
             Reddit feels about crypto assets. 2025 to present
           </li>
           <li>
-            <b>Teachrity AI</b>: search over K-12 curriculum standards, so
-            teachers can match lessons to them. 2025
+            <b>Teachrity AI</b>: built a RAG pipeline that matches lessons to
+            K-12 curriculum standards. Wrote the parallel scraper that feeds it
+            (BeautifulSoup into MongoDB) and tuned retrieval so the model cites
+            the right standard. 2025
           </li>
         </ul>
       </section>
