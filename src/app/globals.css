@@ -66,6 +66,15 @@ body::before {
   pointer-events: none;
 }
 
+.flight { display: none; }
+@media (min-width: 980px) {
+  .flight { display: block; position: absolute; z-index: -1; top: 0; left: calc(var(--indent) + 720px); width: calc(100% - var(--indent) - 720px); max-width: 420px; height: 100%; overflow: visible; pointer-events: none; }
+}
+.flight * { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.flight .route { stroke: #a8472c; stroke-width: 1.8; stroke-dasharray: 2 8; stroke-linecap: round; }
+.flight circle { fill: var(--bg); }
+.flight .body { fill: var(--ink); }
+
 /* Driving game */
 .game { position: fixed; inset: 0; z-index: 10; background: #0b0d10; color: #fff; touch-action: none; user-select: none; -webkit-user-select: none; }
 .game-canvas, .game-canvas canvas { position: absolute; inset: 0; display: block; }
