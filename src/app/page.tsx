@@ -128,14 +128,21 @@ export default function Home() {
             pages.
           </li>
           <li>
-            <b>Block Agent Spaces</b>: a Minecraft mod where coding agents are
-            characters you can walk up to. Click one to read its notebook, message
-            it, or follow a ticket from assignment to review.
+            <b>Block Agent Spaces</b>: a Minecraft interface for orchestrating
+            coding agents, so you manage them by walking up and talking to them.
+            The lead agent, Goat, turns a request into a ticket, then an adapter
+            runs Codex on it in an isolated Git worktree. A ticket only reaches
+            review if the build and tests pass, and nothing merges or pushes on its
+            own. It’s a Java Fabric mod that talks to Python adapters over a local
+            event bridge, with a searchable graph of agents, tickets, and files.
           </li>
           <li>
-            <b>WebShield</b>: a Chrome extension that finds fake buttons,
-            misleading links, and invisible overlays, then highlights them on the
-            page. <a href="https://youtu.be/4--ddW2lfLc">Watch the demo</a>
+            <b>WebShield</b>: a Chrome extension and FastAPI service that
+            statically scan a page’s HTML, CSS, and JavaScript for deceptive UI and
+            risky code, like clickjacking overlays, fake links, obfuscated scripts,
+            and crypto miners. Findings are scored by severity, and suspicious
+            elements are highlighted on the page.{" "}
+            <a href="https://youtu.be/4--ddW2lfLc">Watch the demo</a>
           </li>
           <li>
             <b>City Drive</b>: a small three.js driving game. Don’t hit the
