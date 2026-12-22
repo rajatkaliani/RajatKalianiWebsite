@@ -4,18 +4,21 @@
   --ink: #1c1a17;
   --dim: #655e52;
   --link: #0b3fc4;
+  --indent: clamp(0px, 9vw, 140px);
 }
 
 * { box-sizing: border-box; }
 
 body {
+  position: relative;
+  isolation: isolate;
   margin: 0;
   background: var(--bg);
   color: var(--ink);
   font: 18px/1.55 Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
 }
 
-main { max-width: 720px; padding: 56px 20px 72px; margin-left: clamp(0px, 9vw, 140px); }
+main { max-width: 720px; padding: 56px 20px 72px; margin-left: var(--indent); }
 
 h1, h2, h3, p, ul, figure { margin: 0; }
 h1 { font-size: 32px; line-height: 1.15; }
@@ -45,10 +48,22 @@ figcaption { margin-top: 6px; }
 footer { margin-top: 52px; }
 
 @media (max-width: 560px) {
+  :root { --indent: 0px; }
   body { font-size: 17px; }
   main { padding-top: 32px; }
   header { flex-direction: column-reverse; gap: 20px; }
   header img { width: 88px; }
+}
+
+/* Trail-map lines: faint behind the text, stronger in the empty margin */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/contours.svg") top right;
+  mask-image: linear-gradient(to right, rgb(0 0 0 / 0.28) calc(var(--indent) + 720px), #000 calc(var(--indent) + 860px));
+  pointer-events: none;
 }
 
 /* Driving game */
