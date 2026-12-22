@@ -2,19 +2,29 @@
 
 import { useEffect, useRef } from "react";
 
+// Rotor centers in the 120px drone image.
+const ROTORS = [
+  [-33, -29.4],
+  [33, -29.4],
+  [-33, 24.6],
+  [33, 24.6],
+];
+
 // A drone in the right margin. It follows a dashed route down the page as you
 // scroll and ends at the drone photo. Hidden by CSS when there is no margin.
 export function FlightPath() {
   const svgRef = useRef<SVGSVGElement>(null);
   const routeRef = useRef<SVGPathElement>(null);
   const droneRef = useRef<SVGGElement>(null);
+  const shadowRef = useRef<SVGGElement>(null);
 
   useEffect(() => {
     const svg = svgRef.current;
     const route = routeRef.current;
     const drone = droneRef.current;
+    const shadow = shadowRef.current;
     const photo = document.querySelector<HTMLElement>("main figure img");
-    if (!svg || !route || !drone || !photo) return;
+    if (!svg || !route || !drone || !shadow || !photo) return;
 
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
@@ -31,6 +41,7 @@ export function FlightPath() {
       const b = route.getPointAtLength(Math.min(length, at + 2));
       const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI - 90;
       drone.setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${angle})`);
+      shadow.setAttribute("transform", `translate(${p.x + 16} ${p.y + 24}) rotate(${angle})`);
     };
 
     const layout = () => {
@@ -40,7 +51,7 @@ export function FlightPath() {
       const img = photo.getBoundingClientRect();
       const w = box.width;
       const start = 60;
-      const endX = img.right - box.left + 26;
+      const endX = img.right - box.left + 68;
       const endY = img.top - box.top + img.height * 0.4;
       const legs = Math.max(3, Math.round((endY - start) / 520));
       const step = (endY - start) / legs;
@@ -74,14 +85,24 @@ export function FlightPath() {
   return (
     <svg ref={svgRef} className="flight" aria-hidden="true">
       <path ref={routeRef} className="route" />
+      <g ref={shadowRef}>
+        <image href="/drone/shadow.webp" x="-60" y="-60" width="120" height="120" />
+      </g>
       <g ref={droneRef}>
-        <path d="M-13 -13 13 13M13 -13-13 13" />
-        <circle cx="-15" cy="-15" r="8" />
-        <circle cx="15" cy="-15" r="8" />
-        <circle cx="-15" cy="15" r="8" />
-        <circle cx="15" cy="15" r="8" />
-        <rect x="-6" y="-9" width="12" height="18" rx="4" className="body" />
-        <circle cx="0" cy="12" r="2.5" className="body" />
+        <image href="/drone/body.webp" x="-60" y="-60" width="120" height="120" />
+        {ROTORS.map(([x, y], i) => (
+          <g key={i} transform={`translate(${x} ${y})`}>
+            <circle r="20" className="blur" />
+            <image
+              href="/drone/propeller.webp"
+              x="-21"
+              y="-21"
+              width="42"
+              height="42"
+              className={i % 3 ? "rotor back" : "rotor"}
+            />
+          </g>
+        ))}
       </g>
     </svg>
   );
