@@ -435,10 +435,10 @@ function setupGame(
   });
   for (const x of [-0.62, 0.62]) {
     const hl = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.24, 0.12), hlMat);
-    hl.position.set(x, 0.78, 2.12);
+    hl.position.set(x, 0.78, -2.12);
     car.add(hl);
     const tl = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.2, 0.12), tlMat);
-    tl.position.set(x, 0.82, -2.12);
+    tl.position.set(x, 0.82, 2.12);
     car.add(tl);
   }
   // wheels (groups so they can roll on x and steer on y)
