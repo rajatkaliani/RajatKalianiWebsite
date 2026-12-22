@@ -95,8 +95,8 @@ export default function Home() {
         <h3 className="also">Also</h3>
         <ul>
           <li>
-            <b>Commit the Change</b>: full-stack work on a data platform for a
-            community health center. 2025 to present
+            <b>Commit the Change</b>: full-stack work on a patient management
+            system for a community health center. 2025 to present
           </li>
           <li>
             <b>Blockchain at UCI</b>: lead developer on a tool that scores how
