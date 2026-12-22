@@ -2,6 +2,12 @@ import Image from "next/image";
 import { CarGame } from "./CarGame";
 import { FlightPath } from "./FlightPath";
 import { PlayGame } from "./PlayGame";
+import { TalkToMe } from "./TalkToMe";
+
+// Checked at build time, so the button only appears once the keys are set.
+const voiceReady = Boolean(
+  process.env.ELEVENLABS_API_KEY && process.env.ELEVENLABS_AGENT_ID,
+);
 
 export default function Home() {
   return (
@@ -25,6 +31,7 @@ export default function Home() {
             <a href="https://linkedin.com/in/rajat-kaliani">LinkedIn</a>
             <a href="/RajatKalianiResume.pdf">Résumé</a>
           </p>
+          {voiceReady && <TalkToMe />}
         </div>
         <Image src="/headshot.png" alt="Rajat Kaliani" width={120} height={160} preload />
       </header>
