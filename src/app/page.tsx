@@ -137,13 +137,8 @@ export default function Home() {
           </li>
           <li>
             <b>Block Agent Spaces</b>: an agent orchestrator for coding agents, with
-            Minecraft as the control plane. The agent harness runs each task in a
-            sandbox on its own Git worktree, then gates the result on tests and
-            diff checks before human review. The orchestrator and harness
-            communicate through an ordered event log with replay protection, so a
-            restart never runs the same task twice. Merging stays
-            human-in-the-loop. Agents, tasks, and commits are linked in a
-            searchable knowledge graph.
+            Minecraft as the control plane. Its harness runs each task in an
+            isolated sandbox and gates the result on tests before human review.
           </li>
           <li>
             <b>WebShield</b>: a Chrome extension and FastAPI service that
