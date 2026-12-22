@@ -22,8 +22,8 @@ export default function Home() {
           </p>
           <p>
             I’m looking for internships and research positions for Fall 2027 and
-            Spring 2028 in AI security (work like METR’s), infrastructure,
-            systems, and health AI.
+            Spring 2028 in AI security and frontier model evals,
+            infrastructure, systems, and health AI.
           </p>
           <p className="links">
             <a href="mailto:kaliani.rajat@gmail.com">kaliani.rajat@gmail.com</a>
