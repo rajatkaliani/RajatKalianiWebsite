@@ -149,9 +149,8 @@ export default function Home() {
           <li>
             <b>AI in Science Institute, UC Irvine</b>: fine-tuning models on{" "}
             <a href="https://circadiomics.igb.uci.edu/">CircadiOmics</a> to study
-            how sleep, diet, and exercise change gene expression. My mom is a
-            doctor, which is part of why I want to work on ML for health. 2026 to
-            present
+            how sleep, diet, and exercise change gene expression.
+            2026 to present
           </li>
           <li>
             <b>Pechmann Research Lab, UC Irvine</b>: built a Python tool to
