@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 const description =
-  "CS student at UC Irvine and SDE intern on AWS Elastic Block Store. Previously GoodRx and KBR / NASA.";
+  "CS student at UC Irvine. Previously AWS Elastic Block Store, GoodRx, and KBR / NASA.";
 
 export const metadata: Metadata = {
   title: "Rajat Kaliani",

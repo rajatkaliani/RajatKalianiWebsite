@@ -9,13 +9,14 @@ export default function Home() {
         <div>
           <h1>Rajat Kaliani</h1>
           <p>
-            I’m a CS student at UC Irvine, interning on the Elastic Block Store
-            team at AWS in Seattle. I’m building a C++ engine to replace the 108
-            Bash scripts that set up EBS storage hosts.
+            I’m a CS student at UC Irvine. Most recently I interned on the Elastic
+            Block Store team at AWS in Seattle, where I built a C++ engine to
+            replace the 108 Bash scripts that set up EBS storage hosts.
           </p>
           <p>
-            I’m looking for a Summer 2027 internship in systems, infrastructure,
-            or applied ML.
+            I’m looking for internships and research positions for Fall 2027 and
+            Spring 2028 in AI security (work like METR’s), infrastructure,
+            systems, and health AI.
           </p>
           <p className="links">
             <a href="mailto:kaliani.rajat@gmail.com">kaliani.rajat@gmail.com</a>
@@ -32,20 +33,20 @@ export default function Home() {
 
         <article>
           <h3>Amazon Web Services, Elastic Block Store</h3>
-          <p className="when">SDE intern, Seattle. Fall 2026 to present</p>
+          <p className="when">SDE intern, Seattle. Fall 2026</p>
           <p>
-            Setting up a new type of EBS storage host has meant writing more Bash
-            on top of 108 separate scripts. The engine I’m building replaces them
-            with one set of validated templates, and stops at the first of its
-            four stages that fails.
+            Setting up a new type of EBS storage host meant writing more Bash on
+            top of 108 separate scripts. I built an engine to replace them with
+            one set of validated templates. It runs in four stages and stops at
+            the first one that fails.
           </p>
           {/* TODO(Rajat): add one real mismatch the harness caught between the
               engine and the old Bash, and what you did about it. */}
           <p>
-            The risky part is the switch, because the engine has to do what the
+            The risky part was the switch, because the engine had to do what the
             old scripts did. I designed a test harness that runs both on sandboxed
-            EC2 hosts and compares the results before anything moves to
-            production.
+            EC2 hosts and compares the
+            results before anything moves to production.
           </p>
           <p>
             Along the way I found a way to cut reboots during setup by 66%, worth
