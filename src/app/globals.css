@@ -39,7 +39,17 @@ a:hover, .link:hover { text-decoration-thickness: 2px; }
 
 header { display: flex; gap: 32px; align-items: flex-start; }
 header > div { flex: 1; min-width: 0; }
-header img { flex: none; width: 120px; height: auto; }
+/* Uneven outline with map rings around it, echoing the contour lines */
+header img {
+  flex: none;
+  width: 120px;
+  height: auto;
+  border-radius: 44% 56% 48% 52% / 36% 40% 34% 38%;
+  box-shadow:
+    0 0 0 4px var(--bg), 0 0 0 5.5px #a08a69,
+    0 0 0 10px var(--bg), 0 0 0 11px #bdad94,
+    0 0 0 16px var(--bg), 0 0 0 17px #d3c7b5;
+}
 .links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 
 .aside { color: var(--dim); font-size: 16px; }
@@ -57,7 +67,7 @@ footer { margin-top: 52px; }
   :root { --indent: 0px; }
   body { font-size: 17px; }
   main { padding-top: 32px; }
-  header { flex-direction: column-reverse; gap: 20px; }
+  header { flex-direction: column-reverse; gap: 32px; }
   header img { width: 88px; }
 }
 
