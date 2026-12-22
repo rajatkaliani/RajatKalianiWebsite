@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import type * as THREE from "three";
 
 // A WASD / arrow-key driving game: steer a car down an endless city street at
-// sunset and dodge the potholes. Launched by the `/game` terminal command
-// (which fires an "ag:open-game" event). three.js is imported dynamically so it
+// sunset and dodge the potholes. Opened by the PlayGame button
+// (which fires an "open-game" event). three.js is imported dynamically so it
 // never lands in the main bundle — it only loads when someone actually plays.
 
 type GameApi = { begin: () => void; restart: () => void; dispose: () => void };
@@ -24,8 +24,8 @@ export function CarGame() {
   // open when the terminal (or anything) requests the game
   useEffect(() => {
     const openIt = () => setOpen(true);
-    window.addEventListener("ag:open-game", openIt);
-    return () => window.removeEventListener("ag:open-game", openIt);
+    window.addEventListener("open-game", openIt);
+    return () => window.removeEventListener("open-game", openIt);
   }, []);
 
   // scroll-lock + Escape while the game is open
@@ -76,58 +76,33 @@ export function CarGame() {
   if (!open) return null;
 
   return (
-    <div className="ag-game-overlay">
-      <div className="ag-game-canvas" ref={mountRef} />
-
-      <div className="ag-game-hud">
-        <span className="ag-game-score">
-          <b ref={scoreRef}>0</b> m
-        </span>
+    <div className="game" role="dialog" aria-modal="true" aria-label="City Drive, a driving game">
+      <div className="game-canvas" ref={mountRef} />
+      <div className="game-score">
+        <span ref={scoreRef}>0</span> m
       </div>
-
-      <button
-        type="button"
-        className="ag-game-close"
-        onClick={() => setOpen(false)}
-        aria-label="Close game"
-      >
-        ✕
+      <button type="button" className="game-close" autoFocus onClick={() => setOpen(false)}>
+        Close
       </button>
 
       {phase === "ready" && (
-        <div className="ag-game-panel">
+        <div className="game-panel">
           <h3>City Drive</h3>
-          <p>Steer into the sunset and dodge the potholes.</p>
-          <button
-            type="button"
-            className="ag-btn ag-btn--solid"
-            onClick={() => apiRef.current?.begin()}
-          >
-            Drive →
+          <p>Steer with the arrow keys or WASD. On a phone, hold the left or right side of the screen.</p>
+          <button type="button" onClick={() => apiRef.current?.begin()}>
+            Drive
           </button>
-          <span className="ag-game-keys">WASD / arrows · Esc to quit</span>
         </div>
       )}
 
       {phase === "over" && (
-        <div className="ag-game-panel">
+        <div className="game-panel">
           <h3>Pothole!</h3>
-          <p>
-            You drove <b>{finalScore} m</b>.
-          </p>
-          <button
-            type="button"
-            className="ag-btn ag-btn--solid"
-            onClick={() => apiRef.current?.restart()}
-          >
-            Drive again ↻
+          <p>You drove {finalScore} m.</p>
+          <button type="button" onClick={() => apiRef.current?.restart()}>
+            Drive again
           </button>
-          <span className="ag-game-keys">or Esc to quit</span>
         </div>
-      )}
-
-      {phase === "playing" && (
-        <div className="ag-game-hint">← → / A D to steer · ↑ ↓ throttle & brake</div>
       )}
     </div>
   );
@@ -532,7 +507,7 @@ function setupGame(
     if (["arrowleft", "arrowright", "arrowup", "arrowdown", " "].includes(k))
       e.preventDefault();
     keys.add(k);
-    if (!state.running && !state.over) begin();
+    if (/^(arrow.*|[wasd])$/.test(k) && !state.running && !state.over) begin();
   };
   const onKeyUp = (e: KeyboardEvent) => keys.delete(e.key.toLowerCase());
   window.addEventListener("keydown", onKeyDown);

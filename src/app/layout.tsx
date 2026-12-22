@@ -1,55 +1,20 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 
-// Metropolitan editorial type system: a characterful modern serif for display,
-// a clean grotesque for body, and a refined mono for technical labels/terminal.
-const display = Fraunces({
-  variable: "--ag-display",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-});
-
-const body = Inter({
-  variable: "--ag-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const mono = IBM_Plex_Mono({
-  variable: "--ag-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
+const description =
+  "CS student at UC Irvine and SDE intern on AWS Elastic Block Store. Previously GoodRx and KBR / NASA.";
 
 export const metadata: Metadata = {
-  title: "Rajat Kaliani — Software Engineer",
-  description:
-    "Rajat Kaliani is a UC Irvine computer science student and SDE intern at AWS EBS. Experience in C++ infrastructure automation, consumer web, and applied ML.",
+  title: "Rajat Kaliani",
+  description,
   metadataBase: new URL("https://rajatkaliani.com"),
-  openGraph: {
-    title: "Rajat Kaliani — Software Engineer",
-    description:
-      "SDE intern at AWS EBS. Previously GoodRx, KBR / NASA, and Cadomi.ai. Systems, infrastructure, and applied machine learning.",
-    type: "website",
-  },
+  openGraph: { title: "Rajat Kaliani", description, type: "website" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${display.variable} ${body.variable} ${mono.variable}`}
-      style={{ colorScheme: "light", background: "#f3f1ea" }}
-    >
-      <body className="antialiased" style={{ background: "#f3f1ea" }}>
-        {children}
-      </body>
+    <html lang="en">
+      <body>{children}</body>
     </html>
   );
 }

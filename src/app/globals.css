@@ -1,182 +1,63 @@
 @import "tailwindcss";
-
-@custom-variant dark (&:where(.dark, .dark *));
-
-@theme inline {
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-ink: var(--ink);
-  --color-body: var(--body);
-  --color-muted: var(--muted);
-  --color-faint: var(--faint);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
-
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-/*
-  Three-tier text hierarchy — ink (headings) > body (paragraphs) > muted (metadata).
-  Gold (--accent) is reserved for status, active indicators, and hover underlines only.
-*/
 :root {
-  color-scheme: light;
-  --bg: #f4f1ea;
-  --surface: #faf7f1;
-  --ink: #191917;
-  --body: #45413a;
-  --muted: #837c71;
-  --faint: #a8a194;
-  --line: #e5ded3;
-  --accent: #b9791a;
-  --accent-soft: rgba(185, 121, 26, 0.1);
-  --glow: rgba(190, 130, 40, 0.05);
-  --vignette: rgba(40, 30, 10, 0.04);
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #161616);
+  --ink: light-dark(#161616, #e8e8e8);
+  --dim: light-dark(#5c5c5c, #a3a3a3);
+  --link: light-dark(#0b3fc4, #9db8ff);
 }
 
-.dark {
-  color-scheme: dark;
-  --bg: #131210;
-  --surface: #1b1916;
-  --ink: #f3efe8;
-  --body: #c3bcb1;
-  --muted: #8d867b;
-  --faint: #5f594f;
-  --line: #2a2622;
-  --accent: #efb85a;
-  --accent-soft: rgba(239, 184, 90, 0.1);
-  --glow: rgba(239, 184, 90, 0.045);
-  --vignette: rgba(0, 0, 0, 0.34);
-}
+* { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-}
-
-html,
 body {
+  margin: 0;
   background: var(--bg);
-  color: var(--body);
-  font-family: var(--font-sans), system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+  color: var(--ink);
+  font: 18px/1.55 Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
 }
 
-body {
-  min-height: 100dvh;
+main { max-width: 720px; padding: 56px 20px 72px; margin-left: clamp(0px, 9vw, 140px); }
+
+h1, h2, h3, p, ul, figure { margin: 0; }
+h1 { font-size: 32px; line-height: 1.15; }
+h2 { font-size: 24px; line-height: 1.25; margin-top: 52px; }
+h3 { font-size: 18px; margin-top: 28px; }
+p { margin-top: 12px; }
+.when { margin-top: 0; }
+.when, figcaption, footer { color: var(--dim); font-size: 16px; }
+
+ul { padding-left: 20px; margin-top: 12px; }
+li + li { margin-top: 10px; }
+.also + ul { margin-top: 8px; }
+
+a, .link { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+a:hover, .link:hover { text-decoration-thickness: 2px; }
+.link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+
+header { display: flex; gap: 32px; align-items: flex-start; }
+header > div { flex: 1; min-width: 0; }
+header img { flex: none; width: 120px; height: auto; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+
+figure { margin-top: 16px; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { margin-top: 6px; }
+footer { margin-top: 52px; }
+
+@media (max-width: 560px) {
+  body { font-size: 17px; }
+  main { padding-top: 32px; }
+  header { flex-direction: column-reverse; gap: 20px; }
+  header img { width: 88px; }
 }
 
-/* faint paper grain — invisible until you stare */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 140px 140px;
-  opacity: 0.022;
-}
-
-.dark body::before {
-  opacity: 0.04;
-}
-
-/* one warm corner light + a barely-there vignette */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(620px circle at 100% -8%, var(--glow), transparent 55%),
-    radial-gradient(135% 115% at 50% 0%, transparent 58%, var(--vignette));
-}
-
-::selection {
-  background: var(--accent);
-  color: #fff;
-}
-
-@utility text-balance {
-  text-wrap: balance;
-}
-
-@utility tnum {
-  font-variant-numeric: tabular-nums;
-}
-
-/* ── Scroll reveal ────────────────────────────────────────────
-   The inline head script adds `.js` before first paint, so content
-   is never hidden for crawlers or no-JS visitors. */
-.js .reveal {
-  opacity: 0;
-  transform: translateY(8px);
-  transition:
-    opacity 0.6s cubic-bezier(0.22, 0.61, 0.21, 1),
-    transform 0.6s cubic-bezier(0.22, 0.61, 0.21, 1);
-}
-
-.js .reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-/* ── Hover underline (links + entry titles) ───────────────────
-   Gold underline that wipes in — one of the few sanctioned uses
-   of the accent. */
-.underline-grow {
-  background-image: linear-gradient(var(--accent), var(--accent));
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  background-size: 0% 1px;
-  transition: background-size 0.3s cubic-bezier(0.22, 0.61, 0.21, 1);
-}
-
-.underline-grow:hover,
-.group:hover .entry-title {
-  background-size: 100% 1px;
-}
-
-.entry-title {
-  background-image: linear-gradient(var(--accent), var(--accent));
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  background-size: 0% 1px;
-  transition: background-size 0.3s cubic-bezier(0.22, 0.61, 0.21, 1);
-}
-
-/* ── Status dot ──────────────────────────────────────────────── */
-@keyframes pulse-soft {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.4;
-  }
-}
-
-.status-dot {
-  animation: pulse-soft 2.6s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
-
-  .js .reveal {
-    opacity: 1;
-    transform: none;
-  }
-}
+/* Driving game */
+.game { position: fixed; inset: 0; z-index: 10; background: #0b0d10; color: #fff; touch-action: none; user-select: none; -webkit-user-select: none; }
+.game-canvas, .game-canvas canvas { position: absolute; inset: 0; display: block; }
+.game-score { position: absolute; top: 16px; left: 20px; font-size: 24px; pointer-events: none; }
+.game button { min-height: 44px; padding: 8px 20px; border: 1px solid #fff; background: #0b0d10; color: #fff; font: inherit; cursor: pointer; }
+.game-close { position: absolute; top: 12px; right: 16px; }
+.game-panel { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(340px, calc(100vw - 32px)); padding: 24px; background: #0b0d10; text-align: center; }
+.game-panel h3 { margin: 0; font-size: 24px; }
+.game-panel button { margin-top: 16px; }
