@@ -7,7 +7,7 @@ const description =
 export const metadata: Metadata = {
   title: "Rajat Kaliani",
   description,
-  metadataBase: new URL("https://rajatkaliani.com"),
+  metadataBase: new URL("https://rajatkaliani.vercel.app"),
   openGraph: { title: "Rajat Kaliani", description, type: "website" },
 };
 
