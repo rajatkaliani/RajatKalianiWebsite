@@ -538,6 +538,19 @@ function setupGame(
   window.addEventListener("keydown", onKeyDown);
   window.addEventListener("keyup", onKeyUp);
 
+  // touch: hold either half of the screen to steer
+  const releaseTouch = () => {
+    keys.delete("arrowleft");
+    keys.delete("arrowright");
+  };
+  const onPointerDown = (e: PointerEvent) => {
+    releaseTouch();
+    keys.add(e.clientX < window.innerWidth / 2 ? "arrowleft" : "arrowright");
+  };
+  mount.addEventListener("pointerdown", onPointerDown);
+  window.addEventListener("pointerup", releaseTouch);
+  window.addEventListener("pointercancel", releaseTouch);
+
   const onResize = () => {
     camera.aspect = W() / H();
     camera.updateProjectionMatrix();
@@ -653,6 +666,9 @@ function setupGame(
     cancelAnimationFrame(state.raf);
     window.removeEventListener("keydown", onKeyDown);
     window.removeEventListener("keyup", onKeyUp);
+    mount.removeEventListener("pointerdown", onPointerDown);
+    window.removeEventListener("pointerup", releaseTouch);
+    window.removeEventListener("pointercancel", releaseTouch);
     window.removeEventListener("resize", onResize);
     envRT.dispose();
     scene.traverse((o) => {
