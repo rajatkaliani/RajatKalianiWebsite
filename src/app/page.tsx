@@ -112,8 +112,20 @@ export default function Home() {
       </section>
 
       <section>
-        <h2>Things I’ve made</h2>
+        <h2>Projects</h2>
         <ul>
+          <li>
+            <b>Diabetic retinopathy classifier</b>: a CNN that grades retinal scans
+            into four severity levels. Averaged 82% accuracy across 5-fold
+            cross-validation. An experiment, not a deployed tool.
+          </li>
+          <li>
+            <b>Search engine</b>: full-text search over 53,792 web pages on a
+            custom inverted index with binary postings. Ranks with TF-IDF, boosts
+            exact two- and three-word phrases and words that sit close together,
+            then blends in PageRank. SimHash fingerprints filter out near-duplicate
+            pages.
+          </li>
           <li>
             <b>Block Agent Spaces</b>: a Minecraft mod where coding agents are
             characters you can walk up to. Click one to read its notebook, message
@@ -123,15 +135,6 @@ export default function Home() {
             <b>WebShield</b>: a Chrome extension that finds fake buttons,
             misleading links, and invisible overlays, then highlights them on the
             page. <a href="https://youtu.be/4--ddW2lfLc">Watch the demo</a>
-          </li>
-          <li>
-            <b>Search engine</b> (group project): a from-scratch index over 53,792
-            web pages, with PageRank and near-duplicate removal.
-          </li>
-          <li>
-            <b>Diabetic retinopathy classifier</b>: a CNN that grades retinal scans
-            into four severity levels. Averaged 82% accuracy across 5-fold
-            cross-validation. An experiment, not a deployed tool.
           </li>
           <li>
             <b>City Drive</b>: a small three.js driving game. Don’t hit the
