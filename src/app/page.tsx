@@ -136,17 +136,14 @@ export default function Home() {
             pages.
           </li>
           <li>
-            <b>Block Agent Spaces</b>: a Java Fabric mod that turns Minecraft into a
-            control plane for coding agents. It runs a loopback HTTP bridge that
-            exposes agent, ticket, and graph state with an ordered event feed.
-            Python adapters poll the feed from a saved cursor, so a restart never
-            runs the same job twice. A request to the lead agent, Goat, opens a
-            ticket, and an adapter runs Codex on it in a sandbox, on its own Git
-            worktree and branch. The adapter then runs the tests, rejects unsafe
-            changes like secrets and symlinks, and commits locally before the
-            ticket can reach review. Nothing merges or pushes on its own. Agents,
-            tickets, and commits are linked in a searchable, force-directed
-            knowledge graph.
+            <b>Block Agent Spaces</b>: an agent orchestrator for coding agents, with
+            Minecraft as the control plane. The agent harness runs each task in a
+            sandbox on its own Git worktree, then gates the result on tests and
+            diff checks before human review. The orchestrator and harness
+            communicate through an ordered event log with replay protection, so a
+            restart never runs the same task twice. Merging stays
+            human-in-the-loop. Agents, tasks, and commits are linked in a
+            searchable knowledge graph.
           </li>
           <li>
             <b>WebShield</b>: a Chrome extension and FastAPI service that
