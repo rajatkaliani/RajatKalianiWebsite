@@ -149,8 +149,9 @@ export default function Home() {
             present
           </li>
           <li>
-            <b>Pechmann Research Lab, UC Irvine</b>: studied how 400+ commercial
-            chatbots fail and recover. 2025
+            <b>Pechmann Research Lab, UC Irvine</b>: built a Python tool to
+            evaluate how 400+ commercial chatbots behave, and wrote a guide to 20+
+            ways they fail. 2025
           </li>
         </ul>
       </section>
