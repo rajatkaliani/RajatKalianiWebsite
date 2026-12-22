@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { CarGame } from "./CarGame";
+import { Contours } from "./Contours";
 import { FlightPath } from "./FlightPath";
 import { PlayGame } from "./PlayGame";
 import { TalkToMe } from "./TalkToMe";
@@ -193,6 +194,7 @@ export default function Home() {
       </section>
 
       <footer>B.S. Computer Science, UC Irvine, June 2028. GPA 3.73</footer>
+      <Contours />
       <FlightPath />
       <CarGame />
     </main>
